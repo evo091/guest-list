@@ -1,16 +1,23 @@
-import {GuestContext} from "./FSConvention/ApiContext";
-import {useContext} from 'react';
-import AllGuests from './FSConvention/API'
+//import {useGuest} from "./FSConvention/ApiContext";
+import { useState } from "react";
 import GuestDetails from "./Components/GuestDetails";
+import AllGuests from "./Components/AllGuests"
 
 export default function App() {
-  // const{allGuests, aGuest, setGuests, setAGuest} = useContext(GuestContext);
-  const {selectedGuest} = useContext(GuestContext);
+
+  const [guestId, setGuestId] = useState();
 
   return (
   <>
-    <AllGuests/>
-    {selectedGuest && <GuestDetails/>} 
+    <main>
+      {guestId ? (
+        <GuestDetails guestId={guestId} setGuestId={setGuestId} />
+      ) : (
+        <AllGuests setGuestId={setGuestId} />
+      )}
+    </main>
   </>
   );
 }
+
+//<ApiData/>

@@ -1,32 +1,41 @@
-import { useContext } from "react";
-import { useGuest } from "../FSConvention/ApiContext";
-import {apiData} from  "../FSConvention/API";
+import { useState } from "react";
 import { useEffect } from "react";
-import data from "../data";
+import { getAllGuests } from "../FSConvention/API"
 
-export default function AllGuests() {
-    const {allGuests, setAllGuests, setSelectedGuest} = useContext(useGuest);
-    const {getAllGuests} = apiData();
-    useEffect( () => {
-        const setGuest = async () => {
+export default function AllGuests({ setGuestId }) {
+    const [allGuests, setAllGuests] = useState([]);
+
+    useEffect(() => {
+        const getGuestList = async () => {
             const data = await getAllGuests();
             setAllGuests(data);
-    }
-    setGuest();
-}, [data]);
+        };
+        getGuestList();
+    }, []);
 
 return (
     <>
-        <h1>Guest List</h1>
-        <div>{allGuests.map(
-            guest =>
-                <h3 
-                
-                onClick={() => setSelectedGuest(guest)}
-                >
-
-                </h3>
-        )}
+        <div className="guest-list">
+            <h1>Guest List</h1>
+            <table className="guest-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {allGuests.map((guest) => (
+                        <tr className="details" key={guest.id} onClick={() => setGuestId(guest.id)}>
+                            <td>{guest.name}</td>
+                            <td>{guest.email}</td>
+                            <td>{guest.phone}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <p id="select">Please select a guest to see more details.</p>
         </div>
     </>
     )

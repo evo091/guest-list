@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: lightgrey;
+}
+
+#root {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.guest-list {
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    color: black;
+    padding: 10px;
+}
+
+.guest-table {
+    padding: 10px;
+    color: black;
+}
+
+tr {
+    padding: 10px;
+}
+
+td {
+    padding: 5px;
+}
+
+.details:hover {
+    cursor: pointer;
+    background-color: rgb(255, 255, 135);
+}
+
+tbody tr:nth-child(odd) {
+    background-color: rgb(212, 212, 212);
+}
+
+#select {
+    padding-left: 10px;
+}
+
+.guest-details {
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 5px;
+    color: black;
+    height: 350px;
+    width: 350px;
+}
+
+.guest-details h3 {
+    padding-left: 1rem;
+}
+
+.guest-details p {
+    padding-left: 1rem;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+button {
+    width: 50%;
+    padding: 10px;
+}
